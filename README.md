@@ -9,6 +9,8 @@
 
 [Regression](#1-regression-marginal-coverage-is-easy-conditional-coverage-is-not) · [The coverage guarantee](#2-the-coverage-guarantee-is-a-beta-law-and-it-holds-exactly) · [Small data](#3-small-data-cv-and-jackknife-beat-splitting) · [Covariate shift](#4-covariate-shift-weights-restore-the-guarantee) · [Classification](#5-classification-same-coverage-very-different-sets) · [Drifting streams](#6-drifting-streams-aci-holds-the-rate) · [Honest caveats](#honest-caveats) · [Usage](#usage)
 
+> **In short:** on data like the calibration data, every conformal method reaches the promised 90% on average, but split conformal covers only 60% of the hardest inputs. Adaptive scores raise that to 84–87%, and none reaches the oracle.
+
 Conformal prediction turns any model into one that outputs **intervals or sets with a guaranteed coverage rate**, such as "90% of the time the true value is inside", with no assumptions beyond exchangeable data. The guarantee is **marginal** (on average over inputs), and most benchmarks can only check that average on a held-out sample.
 
 This project uses synthetic tasks where **p(y | x) is known exactly**. That allows every method to be scored on its *exact* conditional coverage P(y ∈ C(x) | x) at every test point, with no sampling noise, and compared with an oracle that knows the truth. Every method is implemented from scratch on top of scikit-learn models:

@@ -1,4 +1,15 @@
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Conformal Prediction: Intervals that keep their promise, checked exactly"></p>
+
 # conformal-uq: conformal prediction, scored by exact conditional coverage
+
+[![tests](https://github.com/mmd607/conformal-uq/actions/workflows/tests.yml/badge.svg)](https://github.com/mmd607/conformal-uq/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
+![Licence](https://img.shields.io/badge/licence-MIT-2f7a54)
+
+[Regression](#1-regression-marginal-coverage-is-easy-conditional-coverage-is-not) · [The coverage guarantee](#2-the-coverage-guarantee-is-a-beta-law-and-it-holds-exactly) · [Small data](#3-small-data-cv-and-jackknife-beat-splitting) · [Covariate shift](#4-covariate-shift-weights-restore-the-guarantee) · [Classification](#5-classification-same-coverage-very-different-sets) · [Drifting streams](#6-drifting-streams-aci-holds-the-rate) · [Honest caveats](#honest-caveats) · [Usage](#usage)
+
+> **In short:** on data like the calibration data, every conformal method reaches the promised 90% on average, but split conformal covers only 60% of the hardest inputs. Adaptive scores raise that to 84–87%, and none reaches the oracle.
 
 Conformal prediction turns any model into one that outputs **intervals or sets with a guaranteed coverage rate**, such as "90% of the time the true value is inside", with no assumptions beyond exchangeable data. The guarantee is **marginal** (on average over inputs), and most benchmarks can only check that average on a held-out sample.
 

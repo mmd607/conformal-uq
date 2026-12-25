@@ -2,6 +2,13 @@
 
 # conformal-uq: conformal prediction, scored by exact conditional coverage
 
+[![tests](https://github.com/mmd607/conformal-uq/actions/workflows/tests.yml/badge.svg)](https://github.com/mmd607/conformal-uq/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
+![Licence](https://img.shields.io/badge/licence-MIT-2f7a54)
+
+[Regression](#1-regression-marginal-coverage-is-easy-conditional-coverage-is-not) · [The coverage guarantee](#2-the-coverage-guarantee-is-a-beta-law-and-it-holds-exactly) · [Small data](#3-small-data-cv-and-jackknife-beat-splitting) · [Covariate shift](#4-covariate-shift-weights-restore-the-guarantee) · [Classification](#5-classification-same-coverage-very-different-sets) · [Drifting streams](#6-drifting-streams-aci-holds-the-rate) · [Honest caveats](#honest-caveats) · [Usage](#usage)
+
 Conformal prediction turns any model into one that outputs **intervals or sets with a guaranteed coverage rate**, such as "90% of the time the true value is inside", with no assumptions beyond exchangeable data. The guarantee is **marginal** (on average over inputs), and most benchmarks can only check that average on a held-out sample.
 
 This project uses synthetic tasks where **p(y | x) is known exactly**. That allows every method to be scored on its *exact* conditional coverage P(y ∈ C(x) | x) at every test point, with no sampling noise, and compared with an oracle that knows the truth. Every method is implemented from scratch on top of scikit-learn models:

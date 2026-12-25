@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Conformal Prediction: Intervals that keep their promise, checked exactly"></p>
+
 # conformal-uq: conformal prediction, scored by exact conditional coverage
 
 Conformal prediction turns any model into one that outputs **intervals or sets with a guaranteed coverage rate**, such as "90% of the time the true value is inside", with no assumptions beyond exchangeable data. The guarantee is **marginal** (on average over inputs), and most benchmarks can only check that average on a held-out sample.
